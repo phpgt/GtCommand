@@ -11,6 +11,7 @@ use GT\Cli\StreamName;
 use GT\Daemon\CommandNotFoundException;
 use GT\Daemon\Process;
 use GT\GtCommand\Blueprint\BlueprintCollection;
+use RuntimeException;
 
 /** @SuppressWarnings("PHPMD.ExcessiveClassComplexity") */
 class CreateCommand extends Command {
@@ -23,10 +24,15 @@ class CreateCommand extends Command {
 	 * @SuppressWarnings("PHPMD.NPathComplexity")
 	 */
 	public function run(?ArgumentValueList $arguments = null):int {
+		try {
+			$blueprintCollection = new BlueprintCollection();
+		}
+		catch(RuntimeException $exception) {
+			$this->writeLine($exception->getMessage(), StreamName::ERROR);
+			return 1;
+		}
 		$name = $this->readValidName($arguments->get("projectName", ""));
-		$blueprintCollection = new BlueprintCollection();
 		$blueprintInput = $this->readBlueprintInput($arguments, $blueprintCollection);
-		$namespace = $this->readNamespaceForArguments($arguments);
 
 		if(is_numeric($blueprintInput)) {
 			$selectedBlueprint = $blueprintCollection->getByIndex((int)$blueprintInput);
@@ -35,6 +41,11 @@ class CreateCommand extends Command {
 			$selectedBlueprint = $blueprintCollection->getByKey($blueprintInput);
 		}
 
+		if(!$selectedBlueprint) {
+			$this->writeLine("Unknown blueprint '$blueprintInput'.", StreamName::ERROR);
+			return 1;
+		}
+		$namespace = $this->readNamespaceForArguments($arguments);
 		$selectedBlueprintTitle = $selectedBlueprint->getTitle();
 		$this->writeLine("Creating project '$name' in namespace '$namespace' with blueprint '$selectedBlueprintTitle'...");
 		sleep(1);

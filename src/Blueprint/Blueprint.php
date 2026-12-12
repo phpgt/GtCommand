@@ -8,7 +8,8 @@ class Blueprint {
 	public function __construct(
 		private string $key,
 		private string $title,
-		private string $description
+		private string $description,
+		private string $branch = "master",
 	) {
 	}
 
@@ -29,7 +30,7 @@ class Blueprint {
 			"composer",
 			"create-project",
 			"--remove-vcs",
-			"webengine-blueprints/" . $this->key . ":dev-master",
+			"webengine-blueprints/" . $this->key . ":dev-" . $this->branch,
 			$dir
 		);
 	}
