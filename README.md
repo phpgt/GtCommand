@@ -16,6 +16,19 @@ The following commands are exposed:
 + `gt deploy` - instantly deploy your application to the internet
 + `gt migrate` - apply optional SQL-file and ORM Entity migrations
 
+## Update reminders
+
+After 30 days, `gt` reminds you to check for updates. After 60 days it
+shows a warning. The age is estimated from the local change time of the
+package's `composer.json`. No network check is made, so a reminder can
+appear even when you're running the latest version.
+
+The reminder appears on interactive stderr outside CI. It suggests a
+package-specific update for global Composer, project Composer and Docker
+installations. If you used the [PHP.GT Installer](https://php.gt/install)
+with Docker and a custom `COMPOSER_HOME`, set it to the original host
+directory before running the suggested Docker command.
+
 ## `gt migrate`
 
 `gt migrate` supports two independent migration styles. Numbered SQL files in

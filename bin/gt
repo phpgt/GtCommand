@@ -2,6 +2,7 @@
 <?php
 use GT\Cli\Application;
 use GT\Cli\Argument\ArgumentList;
+use GT\GtCommand\UpdateReminder;
 use GT\GtCommand\Command\AddCommand;
 use GT\GtCommand\Command\BuildCommand;
 use GT\GtCommand\Command\CreateCommand;
@@ -18,6 +19,13 @@ foreach([ __DIR__ . "/../../..", __DIR__ . "/../vendor" ] as $vendor) {
 	if(file_exists($autoload)) {
 		require($autoload);
 		break;
+	}
+}
+
+if(stream_isatty(STDERR) && !getenv("CI")) {
+	$message = UpdateReminder::forCurrentInstall();
+	if($message !== null) {
+		fwrite(STDERR, $message . PHP_EOL);
 	}
 }
 
