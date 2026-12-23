@@ -58,7 +58,7 @@ class CreateCommand extends Command {
 		$this->writeLine("Would you like to run it now? (Y/N)");
 
 		do {
-			$runNow = strtolower($this->readLine("N"));
+			$runNow = strtolower($this->readLine("Y"));
 		}
 		while(!$runNow || !in_array($runNow[0], ["y", "n"]));
 
